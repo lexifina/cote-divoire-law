@@ -1,0 +1,3 @@
+# Article 168 bis
+
+(NOUVEAU) (ORDONNANCE N° N°2012-03 DU 11/01/2012) L’âge ainsi que le nombre des meilleures années de salaires soumis à cotisations et servant à la détermination du salaire moyen d’activité requis avant l’entrée en vigueur de la présente ordonnance pour bénéficier de la pension de retraite normale, de la pension de retraite anticipée, de la pension de conjoint survivant, de la pension d’invalidité et de l’allocation de solidarité, augmenteront d’un (1) an chaque année, pendant une période transitoire de cinq (5) ans, à partir de la date d’entrée en vigueur de la présente ordonnance.
