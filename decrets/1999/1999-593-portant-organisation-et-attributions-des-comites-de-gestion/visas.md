@@ -1,10 +1,3 @@
 # Visas
 
-514
-
-JOURNAL OFFICIEL DE LA REPUBLIQUE DE COTE D'IVOIRE
-
-23 mai 2019
-
-Ses avis sont rendus à la majorité simple des membres présents. En cas d'égalité de voix, celle du président est prépondérante.
-Art. Il. - Les dossiers de délibération, y compris les avis et propositions du CVGFR, sont transmis par le président au sous-préfet.
+DÉCRET N° 99-593 DU 13 OCTOBRE 1999 PORTANT ORGANISATION ET ATTRIBUTIONS DES COMITES DE GESTION FONCIERE-RURALE (C.G.F.R) ARTICLE 1 CRÉATION II est créé dans chaque Sous-préfecture, par arrêté du Préfet de Département, un Comité de Gestion Foncière Rurale ci-après dénommé "le Comité". ARTICLE 2 COMPOSITION Le Comité, présidé par le Sous-préfet, comprend : • Avec voix délibérative - Un représentant du Ministère d'Etat, Ministère de l'Agriculture et des Ressources Animales - Un représentant du Ministère de l'Environnement et de la Forêt - Un représentant du Ministère du Logement et de l'Urbanisme - Un représentant du Ministère des Infrastructures Economiques - Un représentant du service du Cadastre - Six représentants des communautés rurales, des villages et des Autorités coutumières désignés sur proposition des populations pour une durée de trois ans renouvelable. • Avec voix consultative - Un gestionnaire du Plan Foncier Rural partout où ce projet a été réalisé ou est en cours de réalisation. - Les personnes concernées par les questions devant faire l'objet des délibérations du Comité et notamment des représentants des Comités Villageois tels que prévus à l'article 5 ci-après - Toute personne utile à la bonne fin des travaux du Comité.
