@@ -1,0 +1,8 @@
+# Article 49 bis
+
+nouveau (Loi n° 77-1003 du 30 décembre 1977 portant loi de finances pour la gestion 1978 , article 19 de l’annexe fiscale ). Les agents des douanes peuvent, à tout moment, visiter les installations et dispositifs du plateau continental. ils peuvent également visiter les moyens de transport concourant à son exploitation ou à l'exploitation de ses ressources naturelles à l'intérieur des zones de sécurité ou dans la zone maritime du rayon des douanes .
+Section II Visites domiciliaires Article 50 1° Pour la recherche des marchandises détenues frauduleusement dans le rayon des douanes ainsi que pour la recherche en tous lieux des marchandises soumises aux dispositions de l'article 175 ci-après, les agents des douanes peuvent procéder à des visites domiciliaires en se faisant accompagner d'un officier de police judiciaire, ou à défaut, du chef de la circonscription administrative, d'un officier municipal, ou du chef de village. 2° Ces visites ne peuvent être commencées avant quarte heures, ou après vingt et une heures, hormis le cas de visite effectuée après poursuite à vue. 3° Les agents des douanes peuvent intervenir sans l'assistance des autorités visées au paragraphe 1 du présent article : a- Si l'occupant des lieux y consent spontanément.
+
+
+b- Pour la recherche des marchandises qui, poursuivies à vue sans interruption dans les conditions prévues par l'article 207 ci-après sont introduites dans une maison ou autre bâtiment même sis en dehors du rayon. 4° S'il y a refus d'ouverture des portes, les agents des douanes peuvent les faire ouvrir en présence de l'une des autorités mentionnées au paragraphe premier du présent article.
+Section III Droit de communication particulier à l’administration des douanes
