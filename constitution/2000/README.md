@@ -1,6 +1,6 @@
-# Loi n° 2000-513 du 1er août 2000 portant Constitution de la République de Côte d'Ivoire
+# LOI N° 2000-513 DU 1ER AOUT 2000 PORTANT CONSTITUTION DE LA COTE D'IVOIRE PREAMBULE LE PEUPLE DE COTE D’IVOIRE Conscient de sa liberté et de son identité nationale, de sa responsabilité devant l’histoire et l’humani
 
-- Source : Assemblée nationale de Côte d'Ivoire (copie) (copie : Internet Archive 20171215163106 capture of http://www.assnat.ci:80/assembleenationale/IMG/pdf/loi_n_2000-513_du_1er_aout_2000.pdf) (copie : Internet Archive capture of http://www.assnat.ci:80/assembleenationale/IMG/pdf/loi_n_2000-513_du_1er_aout_2000.pdf), <http://www.assnat.ci:80/assembleenationale/IMG/pdf/loi_n_2000-513_du_1er_aout_2000.pdf>
-- Date : 2000-08-01 (date de promulgation dans l'intitulé (« Loi n° 2000-513 du 1er août 2000 portant Constitution »))
-- Couche texte : fournie par l'éditeur sur un document numérisé (non relue)
-- Unités : 98 articles
+- Source : OMPI (WIPO Lex) (copie) (copie : Internet Archive 20191025182434 capture of https://wipolex-res.wipo.int/edocs/lexdocs/laws/fr/ci/ci004fr.pdf), <https://wipolex-res.wipo.int/edocs/lexdocs/laws/fr/ci/ci004fr.pdf>
+- Date : 2000-08-01 (Date de promulgation/signature extraite du texte officiel.)
+- Couche texte : texte natif du PDF
+- Unités : 129 articles
