@@ -133,11 +133,15 @@ def parse_achpr(t):
 
 
 def parse_md(src):
-    """A transcription: '# Préambule' / '# Article N' headings, '## ...' structure headings, paragraphs."""
+    """A transcription: '# Préambule' / '# Article N' headings, '## ...' structure headings (before an article) or
+    article titles (right after its heading, kept in the article file), paragraphs."""
     units, struct, head, cur = [], [], None, None
     for blk in re.split(r'\n\s*\n', src.strip()):
         blk = blk.strip()
-        if blk.startswith('## '):
+        if blk.startswith('## ') and cur is not None and cur['key'].startswith('art-') and all(
+                b.startswith('## ') for b in cur['body']):
+            cur['body'].append(blk)
+        elif blk.startswith('## '):
             head = (head + ' / ' if head else '') + blk[3:].strip(); cur = None
         elif blk.startswith('# '):
             title = blk[2:].strip()
@@ -169,7 +173,43 @@ INSTRUMENTS = [
          author='Assemblée générale des Nations Unies <resolution-217-a-iii@un.org.invalid>',
          date='1948-12-10', adopted='1948-12-10 (résolution 217 A (III), Paris)', text_as_of='1948-12-10',
          body="Assemblée générale des Nations Unies, résolution 217 A (III) du 10 décembre 1948."),
+    dict(name='charte-africaine-des-droits-de-l-homme-et-des-peuples',
+         title="Charte africaine des droits de l'homme et des peuples",
+         url='https://au.int/sites/default/files/treaties/36390-treaty-0011_-_african_charter_on_human_and_peoples_rights_f.pdf',
+         sha256='8f69882f62667b9e08aed199e596cabc9dd650a731abf8d904282b943a977ff8', kind='scan',
+         author="Conférence des chefs d'État et de gouvernement de l'OUA <achpr-1981@au.int.invalid>",
+         date='1986-10-21', adopted="juin 1981 (Nairobi), 18e Conférence des chefs d'État et de gouvernement de l'OUA",
+         text_as_of='1986-10-21',
+         body="Organisation de l'Unité africaine; adoptée à Nairobi en juin 1981, entrée en vigueur le 21 octobre 1986 "
+              "(dates de l'Union africaine).",
+         extra=["Les protocoles additionnels à la Charte ne sont pas repris ici.",
+                "Texte : copie certifiée conforme de l'Union africaine (image numérisée, 18 pages), transcrite et "
+                "vérifiée mot à mot contre deux lectures OCR de cette copie ; les mots restants ont été lus sur les "
+                "images des pages. Les coquilles de la copie certifiée sont conservées (par ex. « dégrandants », "
+                "art. 5 ; « globablement », art. 12 ; « l'huamnité », art. 22 ; « échant », art. 45).",
+                "Article 23, paragraphe 1 : la copie certifiée porte une marque d'insertion après « Africaine » sans "
+                "texte lisible ; le texte publié sur le site de la Commission africaine porte « Africaine est "
+                "applicable aux rapports entre les Etats »."]),
+    dict(name='acte-constitutif-de-l-union-africaine', title="Acte constitutif de l'Union africaine",
+         url='https://au.int/sites/default/files/treaties/7758-treaty-0021_-_CONSTITUTIVE_ACT_OF_THE_AFRICAN_UNION_F.pdf',
+         sha256='14f1002afa5aaa7766ffbbd29b962504fca44df4fe36e64e6ff5e89d741adee9', kind='scan',
+         author="Conférence des chefs d'État et de gouvernement de l'OUA <constitutive-act-2000@au.int.invalid>",
+         date='2001-05-26', adopted='2000-07-11 (Lomé)', text_as_of='2001-05-26',
+         body="Union africaine; adopté à Lomé le 11 juillet 2000, entré en vigueur le 26 mai 2001 (article 28 ; "
+              "date de l'Union africaine).",
+         extra=["Texte : copie certifiée conforme de l'Union africaine (image numérisée, 19 pages), transcrite et "
+                "vérifiée mot à mot contre deux lectures OCR de cette copie ; numérotation des paragraphes et des "
+                "alinéas lue sur les images des pages.",
+                "Le Protocole sur les amendements à l'Acte constitutif (2003) n'est pas en vigueur et n'est pas repris ici."]),
 ]
+
+
+def check_scan(ins, cache):
+    """Fetch the AU certified copy and check it is the file the transcription was made from."""
+    raw = fetch(ins['url'], os.path.join(cache, ins['name'] + '.pdf'))
+    h = hashlib.sha256(raw).hexdigest()
+    if h != ins['sha256']:
+        print('warning: %s differs from the copy transcribed (%s)' % (ins['url'], h))
 
 
 def fetch(url, path):
@@ -202,6 +242,7 @@ def build(ins, cache):
         notes = parse_un_note(t) if '>Note liminaire<' in t else []
         shas = [(ins['url'], hashlib.sha256(raw).hexdigest())]
     else:
+        check_scan(ins, cache)
         src = open(os.path.join(ROOT, 'tools', 'constitution', 'sources', ins['name'] + '.md'), encoding='utf-8').read()
         units, struct = parse_md(src)
         shas = [(ins['url'], ins['sha256'])]
@@ -247,13 +288,21 @@ def commit(ins, arts):
     env.pop('GIT_COMMITTER_DATE', None)
     msg = '%s (texte de référence nommé par la Constitution)\n\n%s; préambule et %d articles, texte français.\n' \
           'Nommé par le préambule de la Constitution du 8 novembre 2016.\n\n' % (ins['title'], ins['body'].rstrip('.'), arts)
+    if ins['kind'] == 'scan':
+        msg += 'Transcribed from the certified copy (page scan), checked word by word against two OCR readings;\n' \
+               'the remaining words read from the page images. Source file: tools/constitution/sources/%s.md\n\n' % ins['name']
     msg += 'In-force: %s\nSource: %s\nKind: reference\n' % (d, ins['url'])
+    if ins.get('sha256'):
+        msg += 'Source-sha256: %s\n' % ins['sha256']
     if ins['text_as_of'][:10] != d:
         msg += 'Text-as-of: %s\n' % ins['text_as_of'][:10]
     if clamped:
         msg += 'Date-note: author date clamped to 1970-01-01; true date %s\n' % d
     git = ['git', '-C', ROOT, '-c', 'user.name=Lexifina', '-c', 'user.email=cote-divoire-law@lexifina.com']
-    subprocess.run(git + ['add', '--sparse', 'international/' + ins['name'], 'tools/constitution/append.py'], check=True)
+    paths = ['international/' + ins['name'], 'tools/constitution/append.py']
+    if ins['kind'] == 'scan':
+        paths.append('tools/constitution/sources/%s.md' % ins['name'])
+    subprocess.run(git + ['add', '--sparse'] + paths, check=True)
     subprocess.run(git + ['commit', '-q', '-m', msg], check=True, env=env)
 
 
