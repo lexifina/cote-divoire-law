@@ -1,0 +1,3 @@
+# Article 71 l
+
+'employeur est tenu de déclarer dans un délai de quarante-huit (48) heures tout accident du travail survenu ou toute maladie professionnelle constaté dans l'entreprise. La déclaration peut être faite par le travailleur ou ses représentants jusqu'à l'expiration de la deuxième année suivant la date de l’accident ou de la première constatation médicale de la maladie professionnelle. En ce qui concerne les maladies professionnelles, la date de la première constatation médicale de la maladie est assimilée à la date de l'accident. Les conditions d'application du présent article sont fixées par décret.
