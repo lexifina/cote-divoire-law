@@ -1,0 +1,275 @@
+"""Reference texts named by the Constitution of Côte d'Ivoire (2016, as revised).
+
+The preamble of the Constitution (loi n° 2016-886 du 8 novembre 2016) guarantees the rights set out in "la Charte des
+Nations unies de 1945, la Déclaration universelle des droits de l'Homme de 1948, la Charte africaine des droits de
+l'Homme et des Peuples de 1981 et ses protocoles additionnels, l'Acte constitutif de l'Union africaine de 2001".
+This script recreates their French texts under international/<name>/ (one Markdown file per article, a preamble
+file and a README) and, with --commit, makes one commit per instrument (Kind: reference).
+
+Usage (stdlib only, Python 3.10+), from the repository root:
+    python tools/constitution/append.py --cache <dir>            # fetch sources into <dir>, write files
+    python tools/constitution/append.py --cache <dir> --commit   # ... and commit each instrument
+
+Sources:
+  - un.org/fr pages (born-digital HTML) for the UN Charter and the Universal Declaration of Human Rights; the
+    articles are parsed from the page headings ("Article N") and paragraphs/list items.
+  - The African Union's certified French copies (au.int treaty PDFs) are image scans; the checked transcriptions
+    of those scans are kept in tools/constitution/sources/<name>.md and split here into article files.
+The sha256 of every source file used is listed in each instrument's README.md.
+"""
+import argparse, hashlib, html, os, re, subprocess, sys, urllib.request
+from html.parser import HTMLParser
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+UA = {'User-Agent': 'Mozilla/5.0 (compatible; law-text-archiver)'}
+
+
+class Blocks(HTMLParser):
+    """Headings, paragraphs and list items in document order; <br> splits a block; <ol> items get their number."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.blocks, self.buf, self.kind, self.ols = [], None, None, []
+
+    def flush(self):
+        if self.buf is not None:
+            for txt in ''.join(self.buf).replace('\xa0', ' ').split('\x00'):
+                txt = re.sub(r'\s+', ' ', txt).strip()
+                if txt:
+                    self.blocks.append((self.kind, txt))
+        self.buf = None
+
+    def handle_starttag(self, tag, a):
+        a = dict(a)
+        if tag in ('h1', 'h2', 'h3', 'h4', 'p'):
+            self.flush(); self.buf, self.kind = [], tag
+        elif tag == 'ol':
+            self.flush(); self.ols.append(['latin' if 'latin' in (a.get('class') or '') else 'dec', 0])
+        elif tag == 'li':
+            self.flush()
+            if self.ols:
+                o = self.ols[-1]; o[1] += 1
+                lab = '%d.' % o[1] if o[0] == 'dec' else '%s)' % chr(96 + o[1])
+            else:
+                lab = '-'
+            self.buf, self.kind = [lab + ' '], 'li'
+        elif tag == 'br' and self.buf is not None:
+            self.buf.append('\x00')
+
+    def handle_endtag(self, tag):
+        if tag in ('h1', 'h2', 'h3', 'h4', 'p', 'li'):
+            self.flush()
+        elif tag == 'ol':
+            self.flush()
+            if self.ols:
+                self.ols.pop()
+
+    def handle_data(self, d):
+        if self.buf is not None:
+            self.buf.append(d)
+
+
+def blocks(t, start, end):
+    p = Blocks(); p.feed(t[start:end]); p.flush()
+    return p.blocks
+
+
+def parse_un(t, last_article):
+    """Units (preamble + articles) and the chapter/section structure of a un.org/fr instrument page."""
+    a = t.rfind('<h2', 0, t.find('>Préambule<'))
+    la = t.find('>Article %s<' % last_article)
+    b = min(x for x in (t.find('</section>', la), t.find('class="col-sm-3"', la)) if x > 0)
+    units, struct, head, cur = [], [], None, None
+    for kind, txt in blocks(t, a, b):
+        am = re.fullmatch(r'Article (premier|\d+)', txt) if kind[0] == 'h' else None
+        if am:
+            n = 1 if am.group(1) == 'premier' else int(am.group(1))
+            cur = {'key': 'art-%03d' % n, 'title': txt, 'body': []}
+            units.append(cur)
+            if head:
+                struct.append((head, n)); head = None
+        elif kind[0] == 'h' and txt == 'Préambule':
+            cur = {'key': 'preambule', 'title': 'Préambule', 'body': []}; units.append(cur)
+        elif kind[0] == 'h' and txt.startswith('Chapitre'):
+            head, cur = txt, None
+        elif kind[0] == 'h' and not (cur and cur['key'] == 'preambule'):
+            head = (head + ' / ' if head else '') + txt
+        elif cur is not None:
+            cur['body'].append(txt)
+    return units, struct
+
+
+def parse_un_note(t):
+    a = t.find('>Note liminaire<'); b = t.find('>Préambule<')
+    return [x for k, x in blocks(t, a + 1, b) if k == 'p']
+
+
+def parse_achpr(t):
+    """The French text on achpr.au.int: <strong>Preambule</strong>, part/chapter headings in capitals, ARTICLE N."""
+    j = t.find('ARTICLE 68')
+    a = t.rfind('<p', 0, t.rfind('Preambule', 0, j)); b = t.find('</div>', j)
+    units, struct, head, cur = [], [], None, None
+    for kind, txt in blocks(t, a, b):
+        m = re.fullmatch(r'ARTICLE (\d+)', txt)
+        if m:
+            n = int(m.group(1))
+            cur = {'key': 'art-%03d' % n, 'title': 'Article %d' % n, 'body': []}; units.append(cur)
+            if head:
+                struct.append((head, n)); head = None
+        elif txt == 'Preambule':
+            cur = {'key': 'preambule', 'title': 'Préambule', 'body': []}; units.append(cur)
+        elif re.match(r'(PREMIERE|DEUXIEME|TROISIEME) PARTIE|CHAPITRE ', txt):
+            head = (head + ' / ' if head else '') + txt.strip()
+        elif txt.startswith('Adoptée par la dix-huitième'):
+            cur = {'key': 'formule-finale', 'title': 'Formule finale', 'body': [txt]}; units.append(cur)
+        elif cur is not None:
+            if cur['key'] == 'formule-finale':
+                cur['body'][-1] += ' ' + txt
+            else:
+                cur['body'].append(txt)
+    return units, struct
+
+
+def parse_md(src):
+    """A transcription: '# Préambule' / '# Article N' headings, '## ...' structure headings, paragraphs."""
+    units, struct, head, cur = [], [], None, None
+    for blk in re.split(r'\n\s*\n', src.strip()):
+        blk = blk.strip()
+        if blk.startswith('## '):
+            head = (head + ' / ' if head else '') + blk[3:].strip(); cur = None
+        elif blk.startswith('# '):
+            title = blk[2:].strip()
+            m = re.fullmatch(r'Article (premier|Premier|\d+)', title)
+            if m:
+                n = 1 if m.group(1).lower() == 'premier' else int(m.group(1))
+                cur = {'key': 'art-%03d' % n, 'title': title, 'body': []}
+                if head:
+                    struct.append((head, n)); head = None
+            else:
+                cur = {'key': 'preambule' if title == 'Préambule' else re.sub(r'[^a-z0-9]+', '-', title.lower()).strip('-'),
+                       'title': title, 'body': []}
+            units.append(cur)
+        elif cur is not None:
+            cur['body'].append(re.sub(r'\s*\n\s*', ' ', blk))
+    return units, struct
+
+
+INSTRUMENTS = [
+    dict(name='charte-des-nations-unies', title='Charte des Nations Unies',
+         url='https://www.un.org/fr/about-us/un-charter/full-text', kind='un', last='111',
+         author='Conférence des Nations Unies sur l\'Organisation internationale <charter-1945@un.org.invalid>',
+         date='1945-10-24', adopted='1945-06-26 (San Francisco)',
+         text_as_of='1973-09-24 (amendements aux articles 23, 27, 61 et 109 entrés en vigueur en 1965, 1968 et 1973)',
+         body="Organisation des Nations Unies; signée à San Francisco le 26 juin 1945, entrée en vigueur le 24 octobre 1945. "
+              "La Côte d'Ivoire est Membre des Nations Unies depuis le 20 septembre 1960."),
+    dict(name='declaration-universelle-des-droits-de-l-homme', title="Déclaration universelle des droits de l'homme",
+         url='https://www.un.org/fr/about-us/universal-declaration-of-human-rights', kind='un', last='30',
+         author='Assemblée générale des Nations Unies <resolution-217-a-iii@un.org.invalid>',
+         date='1948-12-10', adopted='1948-12-10 (résolution 217 A (III), Paris)', text_as_of='1948-12-10',
+         body="Assemblée générale des Nations Unies, résolution 217 A (III) du 10 décembre 1948."),
+]
+
+
+def fetch(url, path):
+    if not os.path.exists(path):
+        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r:
+            data = r.read()
+        with open(path, 'wb') as f:
+            f.write(data)
+    with open(path, 'rb') as f:
+        return f.read()
+
+
+def write(path, text):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w', encoding='utf-8', newline='\n') as f:
+        f.write(text)
+
+
+def build(ins, cache):
+    folder = os.path.join(ROOT, 'international', ins['name'])
+    notes = []
+    if ins['kind'] == 'achpr':
+        raw = fetch(ins['url'], os.path.join(cache, ins['name'] + '.html'))
+        units, struct = parse_achpr(raw.decode('utf-8'))
+        shas = [(ins['url'], hashlib.sha256(raw).hexdigest())]
+    elif ins['kind'] == 'un':
+        raw = fetch(ins['url'], os.path.join(cache, ins['name'] + '.html'))
+        t = raw.decode('utf-8')
+        units, struct = parse_un(t, ins['last'])
+        notes = parse_un_note(t) if '>Note liminaire<' in t else []
+        shas = [(ins['url'], hashlib.sha256(raw).hexdigest())]
+    else:
+        src = open(os.path.join(ROOT, 'tools', 'constitution', 'sources', ins['name'] + '.md'), encoding='utf-8').read()
+        units, struct = parse_md(src)
+        shas = [(ins['url'], ins['sha256'])]
+    files = []
+    for u in units:
+        fn = u['key'] + '.md'
+        write(os.path.join(folder, fn), '# %s\n\n%s\n' % (u['title'], '\n\n'.join(u['body'])))
+        files.append((u['title'], fn))
+    if notes:
+        write(os.path.join(folder, 'note-liminaire.md'), '# Note liminaire\n\n%s\n' % '\n\n'.join(notes))
+        files.append(('Note liminaire (note officielle sur les amendements)', 'note-liminaire.md'))
+    arts = sum(1 for u in units if u['key'].startswith('art-'))
+    lines = ['# %s' % ins['title'], '',
+             "Texte de référence nommé par la Constitution de la République de Côte d'Ivoire (préambule : les droits "
+             "définis dans ce texte « sont promus, protégés et garantis »). Ce n'est pas un texte de droit ivoirien "
+             "promulgué ; il est conservé ici pour lire la Constitution.", '',
+             '- Instrument : %s' % ins['body'],
+             '- Adoption : %s' % ins['adopted'],
+             '- En vigueur : %s' % ins['date'],
+             '- Texte à jour au : %s' % ins['text_as_of'],
+             '- Langue : français (texte faisant foi)',
+             '- Source officielle : <%s>' % ins['url']]
+    lines += ['- %s' % x for x in ins.get('extra', [])]
+    lines += ['- sha256 de la source : ' + ', '.join('`%s`' % h for _, h in shas),
+              '- Unités : préambule et %d articles' % arts, '']
+    if struct:
+        lines += ['## Plan', '', '| Titre | Premier article |', '| --- | ---: |']
+        lines += ['| %s | %d |' % (h.replace('|', '/'), n) for h, n in struct]
+        lines += ['']
+    lines += ['## Fichiers', '', '| Disposition | Fichier |', '| --- | --- |']
+    lines += ['| %s | [%s](%s) |' % (a, b, b) for a, b in files]
+    write(os.path.join(folder, 'README.md'), '\n'.join(lines) + '\n')
+    return folder, arts
+
+
+def commit(ins, arts):
+    d = ins['date']
+    clamped = d < '1970-01-01'
+    env = dict(os.environ, GIT_AUTHOR_NAME=ins['author'].split(' <')[0],
+               GIT_AUTHOR_EMAIL=ins['author'].split(' <')[1].rstrip('>'),
+               GIT_AUTHOR_DATE=('1970-01-01T12:00:00+0000' if clamped else d + 'T12:00:00+0000'),
+               GIT_COMMITTER_NAME='Lexifina', GIT_COMMITTER_EMAIL='cote-divoire-law@lexifina.com')
+    env.pop('GIT_COMMITTER_DATE', None)
+    msg = '%s (texte de référence nommé par la Constitution)\n\n%s; préambule et %d articles, texte français.\n' \
+          'Nommé par le préambule de la Constitution du 8 novembre 2016.\n\n' % (ins['title'], ins['body'].rstrip('.'), arts)
+    msg += 'In-force: %s\nSource: %s\nKind: reference\n' % (d, ins['url'])
+    if ins['text_as_of'][:10] != d:
+        msg += 'Text-as-of: %s\n' % ins['text_as_of'][:10]
+    if clamped:
+        msg += 'Date-note: author date clamped to 1970-01-01; true date %s\n' % d
+    git = ['git', '-C', ROOT, '-c', 'user.name=Lexifina', '-c', 'user.email=cote-divoire-law@lexifina.com']
+    subprocess.run(git + ['add', '--sparse', 'international/' + ins['name'], 'tools/constitution/append.py'], check=True)
+    subprocess.run(git + ['commit', '-q', '-m', msg], check=True, env=env)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--cache', required=True)
+    ap.add_argument('--only', nargs='*')
+    ap.add_argument('--commit', action='store_true')
+    a = ap.parse_args()
+    os.makedirs(a.cache, exist_ok=True)
+    for ins in INSTRUMENTS:
+        if a.only and ins['name'] not in a.only:
+            continue
+        folder, arts = build(ins, a.cache)
+        print(ins['name'], arts, 'articles')
+        if a.commit:
+            commit(ins, arts)
+
+
+if __name__ == '__main__':
+    main()
