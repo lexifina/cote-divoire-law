@@ -17,6 +17,8 @@ Sources:
     articles are parsed from the page headings ("Article N") and paragraphs/list items.
   - The African Union's certified French copies (au.int treaty PDFs) are image scans; the checked transcriptions
     of those scans are kept in tools/constitution/sources/<name>.md and split here into article files.
+    For the two protocols, a born-digital text (the African Union's own French edition of the Maputo Protocol; the
+    Right to Education Initiative copy of the Court Protocol) was the typing base, corrected to the certified copy.
 The sha256 of every source file used is listed in each instrument's README.md.
 """
 import argparse, hashlib, html, os, re, subprocess, sys, urllib.request
@@ -160,6 +162,17 @@ def parse_md(src):
     return units, struct
 
 
+PROT_COURT = 'protocole-cour-africaine-des-droits-de-l-homme-et-des-peuples'
+PROT_WOMEN = 'protocole-droits-de-la-femme-en-afrique'
+NOT_IN_FORCE = ("Autres protocoles à la Charte, non en vigueur au 2026-12-10 selon les fiches de traités de l'Union "
+                "africaine (aucune date d'entrée en vigueur) et non repris ici : droits des personnes âgées (2016), "
+                "droits des personnes handicapées (2018), droit des citoyens à la protection sociale et à la sécurité "
+                "sociale (2022), aspects spécifiques du droit à une nationalité et éradication de l'apatridie (2024).")
+PROT_INTRO = ("Protocole additionnel à la Charte africaine des droits de l'homme et des peuples, texte de référence "
+              "nommé par la Constitution de la République de Côte d'Ivoire (préambule : « la Charte africaine des droits "
+              "de l'Homme et des Peuples de 1981 et ses protocoles additionnels » ; les droits définis dans ces textes "
+              "« sont promus, protégés et garantis »). Ce n'est pas un texte de droit ivoirien promulgué ; il est "
+              "conservé ici pour lire la Constitution.")
 INSTRUMENTS = [
     dict(name='charte-des-nations-unies', title='Charte des Nations Unies',
          url='https://www.un.org/fr/about-us/un-charter/full-text', kind='un', last='111',
@@ -182,7 +195,8 @@ INSTRUMENTS = [
          text_as_of='1986-10-21',
          body="Organisation de l'Unité africaine; adoptée à Nairobi en juin 1981, entrée en vigueur le 21 octobre 1986 "
               "(dates de l'Union africaine).",
-         extra=["Les protocoles additionnels à la Charte ne sont pas repris ici.",
+         extra=["Protocoles additionnels en vigueur : voir ../" + PROT_COURT + "/ et ../" + PROT_WOMEN + "/ ; "
+                "les autres protocoles ne sont pas en vigueur (voir ces deux dossiers).",
                 "Texte : copie certifiée conforme de l'Union africaine (image numérisée, 18 pages), transcrite et "
                 "vérifiée mot à mot contre deux lectures OCR de cette copie ; les mots restants ont été lus sur les "
                 "images des pages. Les coquilles de la copie certifiée sont conservées (par ex. « dégrandants », "
@@ -201,6 +215,58 @@ INSTRUMENTS = [
                 "vérifiée mot à mot contre deux lectures OCR de cette copie ; numérotation des paragraphes et des "
                 "alinéas lue sur les images des pages.",
                 "Le Protocole sur les amendements à l'Acte constitutif (2003) n'est pas en vigueur et n'est pas repris ici."]),
+    dict(name=PROT_COURT,
+         title="Protocole relatif à la Charte africaine des droits de l'homme et des peuples portant création d'une "
+               "Cour africaine des droits de l'homme et des peuples",
+         url='https://au.int/sites/default/files/treaties/36393-treaty-0019_-_protocol_to_the_african_charter_on_human_'
+             'and_peoplesrights_on_the_establishment_of_an_african_court_on_human_and_peoples_rights_f.pdf',
+         sha256='9b1c20a0da62d38192228dc08c030c0e2b92fbcca17d4089668e448994457f81', kind='scan',
+         author="Conférence des chefs d'État et de gouvernement de l'OUA <court-protocol-1998@au.int.invalid>",
+         date='2004-01-25', adopted='1998-06-10 (Ouagadougou)', text_as_of='2004-01-25',
+         intro=PROT_INTRO,
+         body="Organisation de l'Unité africaine; adopté à Ouagadougou le 10 juin 1998, entré en vigueur le 25 janvier "
+              "2004 (article 34, paragraphe 3 ; dates de l'Union africaine).",
+         method='Transcribed from a born-digital copy of the text, checked word by word against two OCR readings of\n'
+                'the certified copy (page scan); differing words read from the page images and the certified wording kept.',
+         extra=["Côte d'Ivoire : signé le 9 juin 1998, ratifié le 7 janvier 2003, instrument déposé le 21 mars 2003 ; "
+                "déclaration au titre de l'article 34, paragraphe 6, déposée en 2013 et retirée en 2020 (liste "
+                "officielle de l'Union africaine : <https://au.int/sites/default/files/treaties/36393-sl-PROTOCOL_TO_"
+                "THE_AFRICAN_CHARTER_ON_HUMAN_AND_PEOPLESRIGHTS_ON_THE_ESTABLISHMENT_OF_AN_AFRICAN_COURT_ON_HUMAN_AND_"
+                "PEOPLES_RIGHTS_0.pdf>).",
+                "Texte : copie certifiée conforme de l'Union africaine (image numérisée, 13 pages). Le texte numérique "
+                "publié par la Right to Education Initiative (sha256 `709695dcff664ad7569c180845114e08b4219a45877318e9"
+                "ac9c597df6765154`) a servi de base de saisie ; il a été vérifié mot à mot contre deux lectures OCR de la "
+                "copie certifiée, et les mots divergents ont été lus sur les images des pages. Le libellé de la copie "
+                "certifiée est conservé, coquilles comprises (« RELATIONS ENTRE », art. 2 ; « stiupulées », art. 18 ; "
+                "« cent quatre-vingt (180) jours », art. 20 ; « élit sont Président », art. 21 ; « quatre-vingt (90) "
+                "jours », art. 28).",
+                NOT_IN_FORCE]),
+    dict(name=PROT_WOMEN,
+         title="Protocole à la Charte africaine des droits de l'homme et des peuples relatif aux droits de la femme en "
+               "Afrique",
+         url='https://au.int/sites/default/files/treaties/37077-treaty-0027_-_protocol_to_the_african_charter_on_human_'
+             'and_peoples_rights_on_the_rights_of_women_in_africa_f.pdf',
+         sha256='53bb6ff72400638519fc3d81fc5801b43d3e15afa2eae2231ee4ec742c4c9488', kind='scan',
+         author="Conférence de l'Union africaine <maputo-protocol-2003@au.int.invalid>",
+         date='2005-11-25', adopted="2003-07-11 (Maputo), 2e session ordinaire de la Conférence de l'Union",
+         text_as_of='2005-11-25', intro=PROT_INTRO,
+         body="Union africaine; adopté à Maputo le 11 juillet 2003, entré en vigueur le 25 novembre 2005 (article 29 ; "
+              "date de l'Union africaine).",
+         method='Transcribed from the text layer of the African Union\'s own French edition, checked word by word against\n'
+                'two OCR readings of the certified copy (page scan); differing words read from the page images and the\n'
+                'certified wording kept.',
+         also=['international/charte-africaine-des-droits-de-l-homme-et-des-peuples/README.md'],
+         extra=["Côte d'Ivoire : signé le 27 février 2004, ratifié le 5 octobre 2011, instrument déposé le 9 mars 2012 "
+                "(liste officielle de l'Union africaine : <https://au.int/sites/default/files/treaties/37077-sl-PROTOCOL_"
+                "TO_THE_AFRICAN_CHARTER_ON_HUMAN_AND_PEOPLES_RIGHTS_ON_THE_RIGHTS_OF_WOMEN_IN_AFRICA.pdf>).",
+                "Texte : copie certifiée conforme de l'Union africaine (image numérisée, 22 pages). La couche texte de "
+                "l'édition française publiée par l'Union africaine (<https://au.int/sites/default/files/documents/30920-"
+                "doc-protocole_french.pdf>, sha256 `b5191504a16ada74908d0ba3bb0501f77eb5a31ebc1c6594bff9af77fbe7e82f`) a "
+                "servi de base de saisie ; elle a été vérifiée mot à mot contre deux lectures OCR de la copie certifiée, "
+                "et les mots divergents ont été lus sur les images des pages. Là où cette édition diffère de la copie "
+                "certifiée, le libellé certifié est retenu (art. 4, paragraphe 2, point j : « n'est pas exécutée à la "
+                "femme enceinte » ; art. 30, paragraphe 4 : « adoptées par la Conférence à la majorité simple »).",
+                NOT_IN_FORCE]),
 ]
 
 
@@ -256,6 +322,7 @@ def build(ins, cache):
         files.append(('Note liminaire (note officielle sur les amendements)', 'note-liminaire.md'))
     arts = sum(1 for u in units if u['key'].startswith('art-'))
     lines = ['# %s' % ins['title'], '',
+             ins.get('intro') or
              "Texte de référence nommé par la Constitution de la République de Côte d'Ivoire (préambule : les droits "
              "définis dans ce texte « sont promus, protégés et garantis »). Ce n'est pas un texte de droit ivoirien "
              "promulgué ; il est conservé ici pour lire la Constitution.", '',
@@ -289,8 +356,9 @@ def commit(ins, arts):
     msg = '%s (texte de référence nommé par la Constitution)\n\n%s; préambule et %d articles, texte français.\n' \
           'Nommé par le préambule de la Constitution du 8 novembre 2016.\n\n' % (ins['title'], ins['body'].rstrip('.'), arts)
     if ins['kind'] == 'scan':
-        msg += 'Transcribed from the certified copy (page scan), checked word by word against two OCR readings;\n' \
-               'the remaining words read from the page images. Source file: tools/constitution/sources/%s.md\n\n' % ins['name']
+        msg += (ins.get('method') or 'Transcribed from the certified copy (page scan), checked word by word against two '
+                'OCR readings;\nthe remaining words read from the page images.') + \
+               ' Source file: tools/constitution/sources/%s.md\n\n' % ins['name']
     msg += 'In-force: %s\nSource: %s\nKind: reference\n' % (d, ins['url'])
     if ins.get('sha256'):
         msg += 'Source-sha256: %s\n' % ins['sha256']
@@ -302,6 +370,7 @@ def commit(ins, arts):
     paths = ['international/' + ins['name'], 'tools/constitution/append.py']
     if ins['kind'] == 'scan':
         paths.append('tools/constitution/sources/%s.md' % ins['name'])
+    paths += ins.get('also', [])
     subprocess.run(git + ['add', '--sparse'] + paths, check=True)
     subprocess.run(git + ['commit', '-q', '-m', msg], check=True, env=env)
 
