@@ -1,0 +1,7 @@
+# Visas
+
+RÉPUBLIQUE DE CÔTE D’IVOIRE
+Union – Discipline - Travail
+LOI n° 95-696 du 7 septembre 1995 relative à l'Enseignement.
+L’ASSEMBLEE NATIONALE A ADOPTE,
+LE PRESIDENT DE LA REPUBLIQUE PROMULGUE LA LOI DONT LA TENEUR SUIT,
