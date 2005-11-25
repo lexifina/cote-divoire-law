@@ -8,7 +8,7 @@ Texte de référence nommé par la Constitution de la République de Côte d'Ivo
 - Texte à jour au : 1986-10-21
 - Langue : français (texte faisant foi)
 - Source officielle : <https://au.int/sites/default/files/treaties/36390-treaty-0011_-_african_charter_on_human_and_peoples_rights_f.pdf>
-- Les protocoles additionnels à la Charte ne sont pas repris ici.
+- Protocoles additionnels en vigueur : voir ../protocole-cour-africaine-des-droits-de-l-homme-et-des-peuples/ et ../protocole-droits-de-la-femme-en-afrique/ ; les autres protocoles ne sont pas en vigueur (voir ces deux dossiers).
 - Texte : copie certifiée conforme de l'Union africaine (image numérisée, 18 pages), transcrite et vérifiée mot à mot contre deux lectures OCR de cette copie ; les mots restants ont été lus sur les images des pages. Les coquilles de la copie certifiée sont conservées (par ex. « dégrandants », art. 5 ; « globablement », art. 12 ; « l'huamnité », art. 22 ; « échant », art. 45).
 - Article 23, paragraphe 1 : la copie certifiée porte une marque d'insertion après « Africaine » sans texte lisible ; le texte publié sur le site de la Commission africaine porte « Africaine est applicable aux rapports entre les Etats ».
 - sha256 de la source : `8f69882f62667b9e08aed199e596cabc9dd650a731abf8d904282b943a977ff8`
