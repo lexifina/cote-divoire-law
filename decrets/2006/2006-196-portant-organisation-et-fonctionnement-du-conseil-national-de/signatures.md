@@ -1,0 +1,7 @@
+# Signatures
+
+FAIT À ABIDJAN, LE 28 JUIN 2006
+
+Gap see con LAURENT GBAGBO
+
+14
