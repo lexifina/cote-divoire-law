@@ -1,6 +1,6 @@
-# Ordonnance n° 2011 – 480 du 28 decembre 2011 portant budget de l’etat pour la gestion 2012
+# Ordonnance n° 2011-480 du 28 décembre 2011 portant Budget de l'Etat pour la gestion 2012
 
-- Source : Droit-Afrique (copie) (copie : Internet Archive 20170828230006 capture of http://www.droit-afrique.com:80/upload/doc/cote-divoire/RCI-Annexe-fiscale-2012.pdf (Droit-Afrique)), <http://www.droit-afrique.com:80/upload/doc/cote-divoire/RCI-Annexe-fiscale-2012.pdf>
-- Date : 2011-12-28 (date du texte dans son intitulé (« Ordonnance n° 2011 – 480 du 28 decembre 2011 portant budget de l’etat pour la gestion 2012 ») : promulgation ou signature)
+- Source : Abidjan.net (copie) (copie : Abidjan.net (copie)), <https://media-files.abidjan.net/document/docs/Ordonnance_portant_budget_de_l_Etat_au_titre_de_l_annee_2012.pdf>
+- Date : 2011-12-28 (Date found in text: '28 décembre 2011'.)
 - Couche texte : texte natif du PDF
-- Unités : 44 articles
+- Unités : 10 articles
