@@ -1,0 +1,4 @@
+# Article 37 l
+
+’Etat œuvre à promouvoir la parité entre les hommes et les femmes sur le marché de l’emploi.
+L’Etat encourage la promotion de la femme aux responsabilités dans les institutions et administrations publiques ainsi qu’au niveau des entreprises.
