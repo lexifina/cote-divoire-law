@@ -1,6 +1,6 @@
-# Loi N° 2016-886 DU 08 NOVEMBRE 2016 PORTANT CONSTITUTION DE LA REPUBLIQUE DE COTE D’IVOIRE LE PEUPLE SOUVERAIN DE COTE D’IVOIRE a adopté
+# Loi n°2016-886 du 8 novembre 2016 portant Constitution de la République de Côte d’Ivoire, modifiée par la Loi n°2020-348 du 19 mars 2020 et conformément aux dispositions de l’article 65 alinéa 2 de la Loi organique n°2014-336 du 05 juin 2014 relative aux Lois de Finances, le Gouvernement so
 
-- Source : Assemblée nationale de Côte d'Ivoire (copie) (copie : Internet Archive 20200918195227 capture of http://www.assnat.ci/assembleenationale/IMG/pdf/constitution_de_la_republique_de_cote_d_ivoireloi_-_no_2016-886_du_08_novembre_2016.pdf), <http://www.assnat.ci/assembleenationale/IMG/pdf/constitution_de_la_republique_de_cote_d_ivoireloi_-_no_2016-886_du_08_novembre_2016.pdf>
-- Date : 2016-11-08 (date du texte dans son intitulé (« Loi N° 2016-886 DU 08 NOVEMBRE 2016 PORTANT CONSTITUTION DE LA REPUBLIQUE DE COTE D’IVOIRE LE PEUPLE SOUVERAIN DE COTE D ») : promulgation ou signature)
+- Source : Ministère du Budget et du Portefeuille de l'État (Côte d'Ivoire), <https://budget.gouv.ci/doc/loi/Projet%20de%20%20Loi%20de%20R__glement%20%20pour%20l_ann__e%202021.pdf>
+- Date : 2016-11-08 (Date of promulgation/signature in official title.)
 - Couche texte : texte natif du PDF
-- Unités : 142 articles
+- Unités : 7 articles
