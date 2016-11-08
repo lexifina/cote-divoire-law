@@ -1,31 +1,48 @@
 # Visas
 
-REPUBLIQUE DE COTE D’IVOIRE Union-Discipline-Travail -------------
-LOI N° 2016-886 DU 08 NOVEMBRE 2016 PORTANT CONSTITUTION DE LA REPUBLIQUE DE COTE D’IVOIRE
-LE PEUPLE SOUVERAIN DE COTE D’IVOIRE a adopté,
-LE PRESIDENT DE LA REPUBLIQUE promulgue la loi constitutionnelle dont la teneur suit :
-PREAMBULE
-Nous, Peuple de Côte d’Ivoire ;
-Conscient de notre indépendance et de notre identité nationale, assumons notre responsabilité historique devant la Nation et devant l’humanité ;
-Ayant à l’esprit que la Côte d’Ivoire est, et demeure, une terre d’hospitalité ;
-Instruit des leçons de notre histoire politique et constitutionnelle, désireux de bâtir une Nation fraternelle, unie, solidaire, pacifique et prospère, et soucieux de préserver la stabilité politique ;
-Tenant compte de notre diversité ethnique, culturelle et religieuse, et résolu à construire une Nation pluriethnique et pluriraciale fondée sur les principes de la souveraineté nationale ;
-Convaincu que l'union dans le respect de cette diversité assure, par le travail et la discipline, le progrès économique et le bien-être social de tous ;
+TABLE DES MATIERES
+Exposé des motifs………………………………………………………………………………………………………………………..…………………Page 2 Projet de Loi de Règlement……………………………………….........................................................................................................................Page 6
 1
 
 
-Persuadé que la tolérance politique, ethnique, religieuse ainsi que le pardon et le dialogue des cultures constituent des éléments fondamentaux du pluralisme concourant à la consolidation de notre unité, au renforcement du processus de réconciliation nationale et à la cohésion sociale ;
-Affirmons notre attachement au respect des valeurs culturelles, spirituelles et morales ;
-Rappelant à tous, et en toutes circonstances, notre engagement irréversible à défendre et à préserver la forme républicaine du Gouvernement ainsi que la laïcité de l’Etat ;
-Réaffirmons notre détermination à bâtir un État de droit dans lequel les droits de l’Homme, les libertés publiques, la dignité de la personne humaine, la justice et la bonne gouvernance tels que définis dans les instruments juridiques internationaux auxquels la Côte d’Ivoire est partie, notamment la Charte des Nations unies de 1945, la Déclaration universelle des droits de l’Homme de 1948, la Charte africaine des droits de l’Homme et des Peuples de 1981 et ses protocoles additionnels, l’Acte constitutif de l’Union africaine de 2001, sont promus, protégés et garantis ;
-Profondément attaché à la légalité constitutionnelle et aux Institutions démocratiques ;
-Considérant que l’élection démocratique est le moyen par lequel le peuple choisit librement ses gouvernants ;
-Proclamons notre attachement aux principes de la démocratie pluraliste fondée sur la tenue d’élections libres et transparentes, de la séparation et de l’équilibre des pouvoirs ;
-Réprouvons tout mode non démocratique d’accession ou de maintien au pouvoir ;
-Condamnons tout changement anticonstitutionnel de gouvernement et déclarons que les auteurs de ce crime subiront la rigueur de la loi ;
+
+
+
+Cadre général
+
+EXPOSE DES MOTIFS
+
+En vertu de l’article 118 de la Loi n°2016-886 du 8 novembre 2016 portant Constitution de la République de Côte d’Ivoire, modifiée par la Loi n°2020-348 du 19 mars 2020 et conformément aux dispositions de l’article 65 alinéa 2 de la Loi organique n°2014-336 du 05 juin 2014 relative aux Lois de Finances, le Gouvernement soumet au vote du Parlement, un projet de Loi de Règlement du budget de l'Etat, en vue de rendre compte de l’exécution de la Loi de Finances.
+Ainsi, le projet de Loi de Règlement au titre de l’année 2021 vise, d’une part, à informer le Parlement de l’exécution en ressources et en dépenses de la Loi de Finances et, d’autre part, à arrêter définitivement les comptes de l’exercice budgétaire.
+En effet, conformément à l’article 49 de la Loi Organique n°2014-336 du 05 juin 2014 relative aux Lois de Finances, la Loi de Règlement constate le montant définitif des encaissements de recettes et des ordonnancements de dépenses du budget de l’Etat ainsi que le résultat budgétaire qui en découle. Elle ratifie, le cas échéant, les modifications apportées aux crédits ouverts depuis la dernière Loi de Finances.
+La Loi de Règlement constitue à cet égard l’ultime étape du processus budgétaire qui permet au Parlement de contrôler l’action gouvernementale à travers l’exécution de la Loi de Finances.
+Pour rappel, le présent projet de Loi de Règlement au titre de l’année 2021 constitue le deuxième élaboré suivant les nouvelles dispositions légales et règlementaires qui régissent le budget-programmes, entré en vigueur en 2020. Ces dispositions introduisent une distinction entre les opérations de trésorerie et les opérations du budget général dont elles faisaient partie dans l’ancien système budgétaire. A ce titre, le projet de Loi de Règlement 2021 détermine un « résultat budgétaire de l’exercice », conformément aux dispositions de la Loi organique n°2014-336 du 05 juin 2014 relative aux Lois de Finances. Ce résultat diffère du « résultat d’exécution de la Loi de Finances » tel que déterminé suivant la directive N°05/98/CM/UEMOA portant plan comptable de l’Etat et affiché dans les Lois de Règlement des années 2019 et antérieures. En effet, alors que les opérations de trésorerie figuraient parmi les opérations du budget général pour la détermination du « résultat d’exécution de la Loi de Finances », elles s’en trouvent exclues dans la détermination du « résultat budgétaire de l’exercice ».
+
+Contexte de l’exécution du budget de l’Etat
+L’exécution du budget de l’Etat au titre de l’année 2021 s’est effectuée dans un contexte socio-politique et économique globalement meilleur par rapport à l’année 2020, tant sur le plan international que sur le plan national.
+En effet, après le recul observé en 2020 du fait des effets négatifs de la pandémie de la Covid-19, l’économie mondiale a été marquée en 2021 par une relance des activités dans la plupart des Etats. Ce rebond consécutif notamment aux résultats satisfaisants des campagnes de vaccination et à la mise en œuvre des plans de relance économique a permis une croissance de l’économie mondiale de 6,1% en 2021 contre une contraction de 3,1% en 2020.
 2
 
 
-Exprimons notre engagement à : - préserver l’intégrité du territoire national ; - sauvegarder notre souveraineté sur les ressources nationales et en assurer une gestion équitable pour le bien-être de tous ; - promouvoir l’égalité entre les hommes et les femmes ; - promouvoir la transparence dans la conduite des affaires publiques ; - défendre et conserver notre patrimoine culturel ; - contribuer à la préservation du climat et d’un environnement sain pour les générations futures ;
-Nous engageons à promouvoir l’intégration régionale et sous-régionale, en vue de la réalisation de l’unité africaine ; Approuvons et adoptons librement et solennellement devant la Nation et l’humanité la présente Constitution comme Loi fondamentale de l’Etat, dont le Préambule fait partie intégrante.
-TITRE I : DES DROITS, DES LIBERTES ET DES DEVOIRS
+
+Dans la zone UEMOA, les effets négatifs de la crise sanitaire sur les économies des Etats membres de l’Union se sont nettement atténués en 2021, suite aux mesures de relance et de soutien économique et social mises en place dans l’ensemble des pays membres. Ainsi, l’activité économique a progressé de 6,1% en 2021 contre 1,8% en 2020. Au niveau national, l’économie a bénéficié de la dynamique impulsée par la mise en œuvre des plans de riposte sanitaire et de soutien économique, social et humanitaire, mis en place dès l’apparition de la pandémie de la Covid-19 en 2020, ainsi que par la mise en œuvre du Plan National de Développement 2021-2025, qui vise à soutenir la croissance économique et à accélérer la transformation structurelle de l’économie par l’industrialisation, le développement du capital humain et le renforcement de la gouvernance. Ainsi, la croissance économique s’est établie à 7,4% en 2021 contre 2% en 2020. Sur le plan socio-politique, l’environnement s’est davantage raffermi grâce à la poursuite des actions du Gouvernement en faveur de la réconciliation et du renforcement de la cohésion sociale, avec notamment le retour au pays de l’ancien Président de la République ainsi que l’organisation des élections législatives transparentes, participatives et apaisées en mars 2021. Au plan sécuritaire, des actions vigoureuses ont été menées en vue du renforcement des capacités opérationnelles des forces de défense et de sécurité pour une meilleure protection des biens et des personnes sur l’ensemble du territoire national, notamment dans le cadre de la lutte contre le terrorisme. Au niveau budgétaire, l’exercice 2021 a été marqué, d’une part, par la consolidation des acquis du basculement en mode budget-programmes opéré en 2020 et, d’autre part, par l’adoption d’une Loi de Finances Rectificative pour prendre en compte les évolutions observées au titre des finances publiques. Ces évolutions sont consécutives, entre autres, aux appuis additionnels des partenaires au développement, ainsi qu’aux besoins de renforcement des efforts de lutte contre la pandémie de la Covid-19 et d’atténuation du péril sécuritaire en rapport avec la menace terroriste. Après le vote de la Loi de Finances Rectificative, des aménagements du budget ont été opérés en ressources et en dépenses, pour les besoins de la bonne conduite de certaines opérations prioritaires de l’Etat. Ces ajustements se sont traduits par l’intégration de ressources destinées à la mise à niveau des projections de certaines recettes fiscales et non fiscales et par l’accroissement des tirages sur les emprunts-projets et dons-projets pour tenir compte de la performance dans l’exécution de certains projets et des nouveaux financements acquis. L’ensemble de ces opérations d’aménagement budgétaire s’est équilibré en ressources et en dépenses à 431 497 822 471 FCFA, portant ainsi le niveau du budget de l’Etat de 9 093 600 894 446 FCFA à 9 525 098 716 917 FCFA. La ratification de ces différentes modifications est proposée dans le présent projet de Loi de Règlement.
+3
+
+
+
+Exposé des motifs de l’article 1er : En application des dispositions de la Loi organique n°2014-336 du 05 juin 2014 relative aux Lois de Finances, en son article 49 alinéa 6, le présent projet de Loi de Règlement vise à ratifier les ouvertures de crédits supplémentaires et les modifications intervenues depuis la dernière Loi de Finances de l’année 2021. Ainsi, l’article 1er du présent projet de Loi de Règlement a pour objet d’arrêter et de ratifier le montant définitif des modifications intervenues après l’adoption de la Loi de Finances Rectificative.
+Exposé des motifs de l’article 2 : Conformément à l’article 6 de la Loi organique n°2014-336 du 05 juin 2014 relative aux Lois de Finances, les ressources et les charges de l’Etat sont constituées de recettes et de dépenses budgétaires ainsi que de ressources et de charges de trésorerie. Ainsi, conformément à l’article 49 de la Loi organique susmentionnée qui dispose que « la Loi de Règlement d’un exercice arrête le montant définitif des recettes et des dépenses du budget auquel elles se rapportent… », l’article 2 du présent projet de Loi de Règlement arrête les montants définitifs des recettes et des dépenses budgétaires.
+Exposé des motifs de l’article 3 : Conformément à l’article 29 de la Loi organique n°2014-336 du 05 juin 2014 relative aux Lois de Finances, le budget de l’Etat comprend le budget général, les budgets annexes et les Comptes Spéciaux du Trésor. Ainsi, conformément à l’article 49 de ladite Loi organique qui dispose que « la Loi de Règlement d’un exercice arrête le montant définitif des recettes et des dépenses du budget auquel elles se rapportent… », l’article 3 du présent projet de Loi de Règlement arrête les montants définitifs des recettes et des dépenses des Comptes Spéciaux du Trésor.
+Exposé des motifs de l’article 4 : L’article 49 de la Loi organique n°2014-336 du 05 juin 2014 relative aux Lois de Finances dispose que « la Loi de Règlement d’un exercice arrête le montant définitif des recettes et des dépenses du budget auquel elles se rapportent, ainsi que le résultat budgétaire qui en découle... La Loi de Règlement détermine le compte de résultat de l’exercice, qui comprend :
+- le déficit ou l’excédent résultant de la différence nette entre les recettes et les dépenses du budget général et des budgets annexes ; - les profits et les pertes constatés dans l’exécution des comptes spéciaux ». A cet effet, l’article 4 du présent projet de Loi de Règlement a pour objet d’arrêter le résultat budgétaire de l’exercice 2021, qui découle de la consolidation des soldes du budget général et des Comptes Spéciaux du Trésor.
+4
+
+
+
+Exposé des motifs de l’article 5 : Conformément à l’article 6 de la Loi organique n°2014-336 du 05 juin 2014 relative aux Lois de Finances, les ressources et les charges de l’Etat sont constituées de recettes et de dépenses budgétaires ainsi que de ressources et de charges de trésorerie. Quant à l’article 49 de la Loi organique susmentionnée, il dispose que « la Loi de Règlement d’un exercice arrête le montant définitif des recettes et des dépenses du budget auquel elles se rapportent… ». Ainsi, l’article 5 du présent projet de Loi de Règlement arrête les montants définitifs des ressources et des charges de trésorerie. Exposé des motifs de l’article 6 : En application de l’article 49 de la Loi organique n°2014-336 du 05 juin 2014 relative aux Lois de Finances, « la Loi de Règlement d’un exercice approuve le compte de résultat de l’exercice…, affecte au bilan patrimonial de l’Etat, le résultat comptable de l’exercice et approuve le bilan après affectation ainsi que ses annexes ». Par conséquent, l’article 6 du présent projet de Loi de Règlement approuve le compte de résultat de l’exercice 2021, affecte au bilan patrimonial de l’Etat le résultat comptable de l’exercice 2021 et approuve ce bilan après affectation dudit résultat.
+5
+
+
+
+PROJET DE LOI PORTANT REGLEMENT DU BUDGET DE L’ETAT POUR L’ANNEE 2021 Le Parlement a adopté,
+Le Président de la République promulgue la Loi dont la teneur suit :
