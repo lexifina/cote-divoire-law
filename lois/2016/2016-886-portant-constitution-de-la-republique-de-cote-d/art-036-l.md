@@ -1,4 +1,0 @@
-# Article 36 l
-
-’Etat œuvre à la promotion des droits politiques de la femme en augmentant ses chances d’accès à la représentation dans les assemblées élues.
-Les modalités d’application de cet article sont fixées par la loi.
