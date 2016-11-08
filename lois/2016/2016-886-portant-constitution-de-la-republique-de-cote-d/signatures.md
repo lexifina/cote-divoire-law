@@ -1,5 +1,5 @@
 # Signatures
 
-Fait à Abidjan, le 08 novembre 2016
+Fait à Abidjan, le
 Alassane OUATTARA
-60
+10
