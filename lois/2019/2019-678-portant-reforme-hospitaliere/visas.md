@@ -1,0 +1,11 @@
+# Visas
+
+LOI N° 2019-678 DU 23 JUILLET 2019
+PORTANT REFORME HOSPITALIERE
+
+L'ASSEMBLEE NATIONALE a adopté,
+
+LE PRESIDENT DE LA REPUBLIQUE promulgue la loi dont la teneur suit :
+
+TITRE | : DISPOSITIONS GENERALES
+Chapitre I : Définitions
