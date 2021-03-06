@@ -189,3 +189,5 @@ Constitution · 2 versions, from 2016-11-08 (latest in force: 2020-03-19) · <ht
 | Article 183 | [art-183.md](art-183.md) | 0 |  |
 | Article 184 | [art-184.md](art-184.md) | 0 |  |
 | Préambule | [preambule.md](preambule.md) | 0 |  |
+
+Statut des dispositions (dispositions épuisées, etc.) : [notes.json](notes.json) - article 182 (mandat du Parlement prorogé jusqu'aux élections) épuisé, pour l'Assemblée nationale, par l'élection des députés du 6 mars 2021.

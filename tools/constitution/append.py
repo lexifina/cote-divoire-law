@@ -6,6 +6,8 @@ l'Homme et des Peuples de 1981 et ses protocoles additionnels, l'Acte constituti
 This script recreates their French texts under international/<name>/ (one Markdown file per article, a preamble
 file and a README) and, with --commit, makes one commit per instrument (Kind: reference).
 
+It also writes constitution/notes.json (status of spent provisions, with official sources) with --notes.
+
 Usage (stdlib only, Python 3.10+), from the repository root:
     python tools/constitution/append.py --cache <dir>            # fetch sources into <dir>, write files
     python tools/constitution/append.py --cache <dir> --commit   # ... and commit each instrument
@@ -255,13 +257,44 @@ def commit(ins, arts):
     subprocess.run(git + ['commit', '-q', '-m', msg], check=True, env=env)
 
 
+NOTES = {
+    "status": [
+        {"provision": "Article 182 (Assemblée nationale ; la part du Sénat n'est pas datée ici)",
+         "state": "spent",
+         "by": "Élection des députés à l'Assemblée nationale du 6 mars 2021 (résultats provisoires : décision "
+               "n° 002/CEI/EDAN/CC du 9 mars 2021 ; contentieux : décisions du Conseil constitutionnel de mars 2021, "
+               "par ex. n° CI-2021-EL-133/25-03/CC/SG du 25 mars 2021)",
+         "date": "2021-03-06",
+         "source": "https://www.conseil-constitutionnel.ci/sites/default/files/"
+                   "decision_133-el-2021_du_25.03.2021_monney_georges_yves.pdf"},
+    ],
+    "notes": [],
+}
+NOTES_LINE = ('Statut des dispositions (dispositions épuisées, etc.) : [notes.json](notes.json) - article 182 '
+              '(mandat du Parlement prorogé jusqu\'aux élections) épuisé, pour l\'Assemblée nationale, par l\'élection des députés du 6 mars 2021.')
+
+
+def write_notes():
+    import json
+    folder = os.path.join(ROOT, 'constitution')
+    write(os.path.join(folder, 'notes.json'), json.dumps(NOTES, ensure_ascii=False, indent=2) + '\n')
+    readme = os.path.join(folder, 'README.md')
+    t = open(readme, encoding='utf-8').read()
+    if NOTES_LINE not in t:
+        write(readme, t.rstrip('\n') + '\n\n' + NOTES_LINE + '\n')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--cache', required=True)
     ap.add_argument('--only', nargs='*')
     ap.add_argument('--commit', action='store_true')
+    ap.add_argument('--notes', action='store_true', help='write constitution/notes.json and its README line only')
     a = ap.parse_args()
     os.makedirs(a.cache, exist_ok=True)
+    if a.notes:
+        write_notes()
+        return
     for ins in INSTRUMENTS:
         if a.only and ins['name'] not in a.only:
             continue
