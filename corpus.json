@@ -1154,6 +1154,16 @@
    "articles": 4
   },
   {
+   "id": "arretes/2020/faolex-213378-fixant-les-limites-maximales-de-biotoxines",
+   "kind": "arrete",
+   "number": "faolex-213378",
+   "date": "2020-08-24",
+   "title": "Arréte n° 019/MIRAH/CAB du 24 août 2020 fixant les limites maximales de biotoxines marines dans les produits de pêche destinés a la consommation",
+   "source": "https://faolex.fao.org/docs/pdf/ivc213378.pdf",
+   "text_layer": "publisher-ocr",
+   "articles": 5
+  },
+  {
    "id": "arretes/2021/faolex-204797-determinant-les-conditions-et-les-modalites-d",
    "kind": "arrete",
    "number": "faolex-204797",
@@ -1622,6 +1632,26 @@
    "source": "https://faolex.fao.org/docs/pdf/ivc154806.pdf",
    "text_layer": "publisher-ocr",
    "articles": 10
+  },
+  {
+   "id": "decrets/1978/1978-231-fixant-les-modalites-de-gestion-du-domaine",
+   "kind": "decret",
+   "number": "1978-231",
+   "date": "1978-03-15",
+   "title": "Décret n° 1978-231 du 15 mars 1978 fixant les modalités de gestion du domaine forestier de l'Etat",
+   "source": "https://faolex.fao.org/docs/pdf/ivc2221.pdf",
+   "text_layer": "publisher-ocr",
+   "articles": 18
+  },
+  {
+   "id": "decrets/1981/1981-735-fixant-les-attributions-du-ministre-des-eaux-et",
+   "kind": "decret",
+   "number": "1981-735",
+   "date": "1981-09-02",
+   "title": "Décret n° 1981-735 du 2 septembre 1981 fixant les attributions du Ministre des eaux et forêts et portant organisation du ministère",
+   "source": "https://faolex.fao.org/docs/pdf/ivc2220.pdf",
+   "text_layer": "publisher-ocr",
+   "articles": 7
   },
   {
    "id": "decrets/1982/1982-70-fixant-les-conditions-d-approvisionnement-en-bois",
@@ -2462,6 +2492,16 @@
    "source": "https://faolex.fao.org/docs/pdf/ivc136313.pdf",
    "text_layer": "publisher-ocr",
    "articles": 5
+  },
+  {
+   "id": "decrets/2014/2014-08-determinant-les-attributions-l-organisation-et-le",
+   "kind": "decret",
+   "number": "2014-08",
+   "date": "2014-01-08",
+   "title": "Décret n° 2014-08 ou 08 janvier 2014 déterminant les attributions, l’organisation et le fonctionnement de l’établissement public à caractère industriel et commercial dénommé Côte d’Ivoire Tourisme",
+   "source": "https://faolex.fao.org/docs/pdf/ivc190562.pdf",
+   "text_layer": "publisher-ocr",
+   "articles": 30
   },
   {
    "id": "decrets/2014/2014-129-fixant-les-conditions-d-agrement-pour-l",
@@ -3564,6 +3604,16 @@
    "articles": 4
   },
   {
+   "id": "decrets/2021/faolex-215510-determinant-la-procedures-de-decheance-des-droits",
+   "kind": "decret",
+   "number": "faolex-215510",
+   "date": "2021-12-08",
+   "title": "Décret n° n° 2021-783 du 08 décembre 2021 determinant la procédures de déchéance des droits sur les parcelles de terrains non détenues en pleine propriété et les conditions de leur acquisition",
+   "source": "https://faolex.fao.org/docs/pdf/ivc215510.pdf",
+   "text_layer": "publisher-ocr",
+   "articles": 3
+  },
+  {
    "id": "decrets/2022/2022-305-code-de-deontologie-des-acteurs-de-la-commande",
    "kind": "decret",
    "number": "2022-305",
@@ -3802,6 +3852,16 @@
    "source": "https://faolex.fao.org/docs/pdf/ivc244800.pdf",
    "text_layer": "publisher-ocr",
    "articles": 6
+  },
+  {
+   "id": "decrets/2025/2025-262-portant-creation-attributions-organisation-et",
+   "kind": "decret",
+   "number": "2025-262",
+   "date": "2025-04-23",
+   "title": "Décret n’ 2025-262 du 23 avril 2025 portant création, attributions, organisation et fonctlonnement de I’Observatoire National du Foncier Rural",
+   "source": "https://faolex.fao.org/docs/pdf/ivc244831.pdf",
+   "text_layer": "publisher-ocr",
+   "articles": 14
   },
   {
    "id": "decrets/2025/2025-346-modifiant-le-decret-n-2024-594-du-26-juin-2024",
@@ -4512,6 +4572,16 @@
    "source": "https://arcop.ci/download/186/ordonnances/19406/ordonnance-n2020-440-du-6-mai-2020-portant-derogation-aux-dispositions-du-code-des-marches-publics-relatives-aux-penalites-de-retard-en-matiere-de-marches-et-commandes-publics.pdf",
    "text_layer": "publisher-ocr",
    "articles": 3
+  },
+  {
+   "id": "ordonnances/2021/2021-902-modifiant-la-loi-n-2015-532-du-20-juillet-2015",
+   "kind": "ordonnance",
+   "number": "2021-902",
+   "date": "2021-12-22",
+   "title": "Ordonnance n° 2021-902 du 22 décembre 2021 modifiant la loi n° 2015-532 du 20 juillet 2015 portant Code du Travail",
+   "source": "https://faolex.fao.org/docs/pdf/ivc242623.pdf",
+   "text_layer": "publisher-ocr",
+   "articles": 1
   },
   {
    "id": "ordonnances/2022/2022-73-portant-creation-attributions-organisation-et",
