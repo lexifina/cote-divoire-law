@@ -110,7 +110,7 @@ def main() -> None:
             'are in the act\'s "plan" file as the AN prints them (the gazette numbers chapters and sections in Arabic '
             'figures); unit rules as for the Code pénal.',
         ],
-        'ai_use': ["Claude Code (Claude Opus 5.5, claude-opus-5-5) wrote Lexifina's code, chose the sources and "
+        'ai_use': ["An AI model wrote Lexifina's code, chose the sources and "
                    'wrote the decisions. No model wrote, summarised or transformed legal text: the text is taken '
                    'from the official PDFs by deterministic code.'],
     }
